@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JayT's AI Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a1a;
+      --card-bg: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --neon-purple: #b44fff;
+      --neon-cyan: #00f5ff;
+      --neon-pink: #ff2d78;
+      --text: #e0e0f0;
+      --muted: #888aaa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1rem 4rem;
+    }
+
+    #vanta-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--neon-cyan);
+      box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px rgba(0,245,255,0.3);
+      margin-bottom: 1.5rem;
+    }
+
+    @keyframes neonShift {
+      0%   { color: var(--neon-purple); text-shadow: 0 0 8px var(--neon-purple), 0 0 20px var(--neon-purple); }
+      33%  { color: var(--neon-cyan);   text-shadow: 0 0 8px var(--neon-cyan),   0 0 20px var(--neon-cyan); }
+      66%  { color: var(--neon-pink);   text-shadow: 0 0 8px var(--neon-pink),   0 0 20px var(--neon-pink); }
+      100% { color: var(--neon-purple); text-shadow: 0 0 8px var(--neon-purple), 0 0 20px var(--neon-purple); }
+    }
+
+    @keyframes glitch-before {
+      0%,100% { clip-path: inset(0 0 95% 0); transform: translate(-3px, 0); }
+      20%     { clip-path: inset(30% 0 50% 0); transform: translate(3px, 0); }
+      40%     { clip-path: inset(60% 0 20% 0); transform: translate(-2px, 0); }
+      60%     { clip-path: inset(10% 0 80% 0); transform: translate(2px, 0); }
+      80%     { clip-path: inset(80% 0 5% 0);  transform: translate(-3px, 0); }
+    }
+
+    @keyframes glitch-after {
+      0%,100% { clip-path: inset(80% 0 5% 0);  transform: translate(3px, 0); }
+      20%     { clip-path: inset(10% 0 70% 0); transform: translate(-3px, 0); }
+      40%     { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); }
+      60%     { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 0); }
+      80%     { clip-path: inset(70% 0 15% 0); transform: translate(3px, 0); }
+    }
+
+    .neon-title {
+      position: relative;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      animation: neonShift 4s ease-in-out infinite;
+    }
+
+    .neon-title::before,
+    .neon-title::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      opacity: 0.7;
+    }
+
+    .neon-title::before {
+      color: var(--neon-cyan);
+      animation: glitch-before 3s steps(1) infinite;
+    }
+
+    .neon-title::after {
+      color: var(--neon-pink);
+      animation: glitch-after 3s steps(1) infinite;
+      animation-delay: 0.15s;
+    }
+
+    .subtitle {
+      margin-top: 1rem;
+      font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .scroll-hint {
+      margin-top: 2.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0.6;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(6px); }
+    }
+
+    #games {
+      padding: 5rem 1.5rem 6rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 3rem;
+      opacity: 0.8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-purple);
+      box-shadow: 0 0 20px rgba(180,79,255,0.35), 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .card-icon { font-size: 2.2rem; line-height: 1; }
+
+    .card-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--neon-purple);
+      color: var(--neon-purple);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      align-self: flex-start;
+    }
+
+    .card:hover .card-btn {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 12px var(--neon-purple);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.5;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div id="vanta-bg"></div>
+    <div class="hero-content">
+      <img class="avatar" src="avatar.jpg" alt="JayT avatar"
+           onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23222%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2248%22%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E'" />
+      <h1 class="neon-title" data-text="JayT的AI作品集">JayT的AI作品集</h1>
+      <p class="subtitle">用 AI 构建的五款小游戏 · Built with AI</p>
+      <p class="scroll-hint">▼ 向下探索</p>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games">
+    <p class="section-title">— 游戏作品 —</p>
+    <div class="grid" id="game-grid"></div>
+  </section>
+
+  <footer>© 2025 JayT · Powered by AI &amp; Vanta.js</footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+  <script>
+    // Vanta background
+    VANTA.BIRDS({
+      el: '#vanta-bg',
+      THREE: THREE,
+      mouseControls: true,
+      touchControls: true,
+      backgroundColor: 0x0a0a1a,
+      color1: 0xb44fff,
+      color2: 0x00f5ff,
+      colorMode: 'lerp',
+      birdSize: 1.2,
+      wingSpan: 28,
+      speedLimit: 4,
+      separation: 60,
+      alignment: 40,
+      cohesion: 30,
+      quantity: 3
+    });
+
+    // Game data
+    const games = [
+      {
+        icon: '🃏',
+        name: 'Crazy Eight',
+        desc: '经典纸牌游戏 Crazy Eight，AI 对战，考验你的策略与运气。',
+        url: 'https://jay-t-crazy-eight.vercel.app/'
+      },
+      {
+        icon: '🚀',
+        name: '星际先锋',
+        desc: '太空射击游戏，驾驶飞船穿越星际战场，消灭来袭的敌人。',
+        url: 'https://jay-t-starwars.vercel.app/'
+      },
+      {
+        icon: '🎨',
+        name: '色彩敏感度游戏',
+        desc: '测试你的色彩辨别能力，找出与众不同的那一块颜色。',
+        url: 'https://jay-color.vercel.app/'
+      },
+      {
+        icon: '🏰',
+        name: '塔防游戏',
+        desc: '策略塔防，合理布置防御塔，阻止敌人突破你的防线。',
+        url: 'https://jay-t-defense-prd9.vercel.app/'
+      },
+      {
+        icon: '🔢',
+        name: 'Sumblock',
+        desc: '数字方块益智游戏，合并相同数字，挑战更高分数。',
+        url: 'https://jay-t-sumblock.vercel.app/'
+      }
+    ];
+
+    // Render cards
+    const grid = document.getElementById('game-grid');
+    games.forEach(g => {
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = g.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = `
+        <span class="card-icon">${g.icon}</span>
+        <span class="card-name">${g.name}</span>
+        <span class="card-desc">${g.desc}</span>
+        <span class="card-btn">开始游戏 →</span>
+      `;
+      grid.appendChild(a);
+    });
+  </script>
+</body>
+</html>
